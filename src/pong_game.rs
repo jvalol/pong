@@ -254,7 +254,7 @@ mod tests {
             (WIDE, TALL),
             |renderer, geometry, text| {
                 let mut game = PongGame::new(true);
-                let sound = SoundSystem::new();
+                let sound = SoundSystem::silent();
                 let mut scene = blitzkit::renderer::scene::Scene::new();
                 let mut camera = blitzkit::camera::Camera::new();
 
@@ -296,7 +296,7 @@ mod tests {
         game.input.esc_pressed = true;
         let mut geometry = Geometry::new();
         let mut text_renderer = TextRenderer::new();
-        let sound_system = SoundSystem::new();
+        let sound_system = SoundSystem::silent();
         game.update(0.016, &mut geometry, &mut text_renderer, &sound_system);
 
         assert_eq!(game.state.game_state, GameState::Quitting);
